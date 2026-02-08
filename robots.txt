@@ -1,0 +1,30 @@
+# Robots.txt for Jaiwin Offset Website
+# Controls search engine crawler behavior
+
+# Allow all robots to crawl the site
+User-agent: *
+Allow: /
+
+# Specific rules for common bots
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
+
+# Disallow crawling of sensitive directories
+Disallow: /config/
+Disallow: /includes/
+Disallow: /*.php$
+Disallow: /process_contact.php
+
+# XML Sitemap (add when available)
+# Sitemap: https://www.jaiwineoffset.com/sitemap.xml
+
+# Crawl delay (in seconds)
+Crawl-delay: 1
+
+# Request timeout
+Request-timeout: 30

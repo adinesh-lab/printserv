@@ -1,0 +1,23 @@
+# Jaiwin Offset - Apache Configuration
+# Disable directory listing
+Options -Indexes
+
+# Enable mod_rewrite for URL rewriting
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /printserv/
+    
+    # Handle requests for .php files without /printserv prefix
+    # This ensures index.php, about.php, contact.php urls are accessible
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    
+    # Allow direct access to PHP files
+    RewriteRule ^(.+\.php)$ $1 [L]
+</IfModule>
+
+# Set PHP settings
+<IfModule mod_php.c>
+    php_flag register_globals off
+    php_flag magic_quotes_gpc off
+</IfModule>
